@@ -1,0 +1,6 @@
+{
+  "name": "Syla Massage Home Spa",
+  "description": "Layanan home spa dan massage panggilan 24 jam terpercaya untuk Jakarta Pusat, Jakarta Selatan, Jakarta Timur, Jakarta Utara, dan Jakarta Barat dengan terapis profesional. Pemesanan langsung via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   JAKARTA_REGIONS,
   MASSAGE_SERVICES,
@@ -72,7 +74,11 @@ test('looks up all 4 required massage services cleanly', () => {
   for (const id of expectedIds) {
     const svc = getServiceById(MASSAGE_SERVICES, id);
     assert.ok(svc, `Service ${id} must exist`);
-    assert.ok(svc.imageUrl.startsWith('/src/assets/images/'));
+    assert.ok(svc.imageUrl.startsWith('./src/assets/images/'));
+    assert.ok(
+      fs.existsSync(path.resolve(svc.imageUrl)),
+      `Image asset must exist: ${svc.imageUrl}`
+    );
   }
 });
 

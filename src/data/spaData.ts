@@ -12,7 +12,7 @@ export const WHATSAPP_DISPLAY = '081401610376';
 export const WHATSAPP_E164 = '6281401610376';
 export const SERVICE_HOURS_LABEL = 'Buka Setiap Hari · 24 Jam';
 
-export const HERO_IMAGE_URL = '/src/assets/images/syla_hero_spa_1798233368790.jpg';
+export const HERO_IMAGE_URL = './src/assets/images/syla_hero_spa_1798233368790.jpg';
 
 export const JAKARTA_REGIONS: JakartaRegion[] = [
   'Jakarta Pusat',
@@ -52,7 +52,7 @@ export const MASSAGE_SERVICES: MassageService[] = [
       'Pendinginan lembut menggunakan handuk bersih dan aromaterapi penutup',
     ],
     bestFor: 'Pekerja kantoran, pelancong hotel, maupun istirahat rutin di rumah.',
-    imageUrl: '/src/assets/images/service_body_massage_1798233368939.jpg',
+    imageUrl: './src/assets/images/service_body_massage_1798233368939.jpg',
     imageAlt: 'Minyak aromaterapi hijau, batu basalt hangat, handuk putih, dan bunga kamboja untuk layanan Body Massage',
   },
   {
@@ -75,7 +75,7 @@ export const MASSAGE_SERVICES: MassageService[] = [
       'Pembersihan akhir hingga kulit terasa bersih, halus, dan tenang',
     ],
     bestFor: 'Perawatan akhir pekan, persiapan acara penting, atau relaksasi mendalam.',
-    imageUrl: '/src/assets/images/service_body_scrub_1798233370305.jpg',
+    imageUrl: './src/assets/images/service_body_scrub_1798233370305.jpg',
     imageAlt: 'Mangkuk keramik berisi lulur herbal alami dengan serai segar dan handuk putih untuk layanan Body Massage Scrub',
   },
   {
@@ -98,7 +98,7 @@ export const MASSAGE_SERVICES: MassageService[] = [
       'Penutup relaksasi pernapasan dan pemijatan ringan area kepala serta leher',
     ],
     bestFor: 'Eksekutif sibuk, aktivitas olahraga tinggi, dan pemulihan stamina 24 jam.',
-    imageUrl: '/src/assets/images/service_vitality_massage_1798233371176.jpg',
+    imageUrl: './src/assets/images/service_vitality_massage_1798233371176.jpg',
     imageAlt: 'Kompres herbal hangat, teh pandan mengepul, batu sungai, dan minyak esensial untuk Massage Vitality',
   },
   {
@@ -121,7 +121,7 @@ export const MASSAGE_SERVICES: MassageService[] = [
       'Waktu istirahat tenang agar efek relaksasi bertahan lebih lama',
     ],
     bestFor: 'Tamu hotel, penghuni apartemen, dan pencari ketenangan privat di malam hari.',
-    imageUrl: '/src/assets/images/service_body_to_body_1798233370829.jpg',
+    imageUrl: './src/assets/images/service_body_to_body_1798233370829.jpg',
     imageAlt: 'Ruang spa privat berlighting hangat dengan tempat tidur linen putih dan bunga melati untuk Massage Body to Body',
   },
 ];
@@ -146,7 +146,7 @@ export const REGIONAL_ARTICLES: RegionalArticle[] = [
       'Untuk pemesanan di area hotel Sudirman atau Thamrin pada jam pulang kerja, cantumkan nama hotel dan perkiraan waktu istirahat agar terapis dapat segera disesuaikan.',
     recommendedServices: ['body-massage', 'massage-vitality', 'massage-body-to-body'],
     coverAccent: 'from-[#14533D] to-[#1D6B50]',
-    heroImageUrl: '/src/assets/images/syla_hero_spa_1798233368790.jpg',
+    heroImageUrl: './src/assets/images/syla_hero_spa_1798233368790.jpg',
   },
   {
     id: 'massage-jakarta-selatan',
@@ -167,7 +167,7 @@ export const REGIONAL_ARTICLES: RegionalArticle[] = [
       'Sesi sore menjelang malam di area Tebet, Kemang, atau Kuningan sangat diminati untuk melepas ketegangan setelah jadwal padat di kawasan perkantoran.',
     recommendedServices: ['body-massage-scrub', 'body-massage', 'massage-body-to-body'],
     coverAccent: 'from-[#1A4D3E] to-[#2B6E59]',
-    heroImageUrl: '/src/assets/images/service_body_scrub_1798233370305.jpg',
+    heroImageUrl: './src/assets/images/service_body_scrub_1798233370305.jpg',
   },
   {
     id: 'massage-jakarta-timur',
@@ -188,7 +188,7 @@ export const REGIONAL_ARTICLES: RegionalArticle[] = [
       'Sediakan ruangan dengan sirkulasi udara sejuk dan pencahayaan lembut sebelum terapis tiba agar efek relaksasi dapat terasa maksimal sejak menit pertama.',
     recommendedServices: ['body-massage', 'body-massage-scrub', 'massage-vitality'],
     coverAccent: 'from-[#15483A] to-[#246350]',
-    heroImageUrl: '/src/assets/images/service_body_massage_1798233368939.jpg',
+    heroImageUrl: './src/assets/images/service_body_massage_1798233368939.jpg',
   },
   {
     id: 'massage-jakarta-utara',
@@ -209,7 +209,7 @@ export const REGIONAL_ARTICLES: RegionalArticle[] = [
       'Untuk kawasan PIK dan Kelapa Gading, sampaikan informasi akses klaster atau tower apartemen melalui WhatsApp agar kedatangan terapis berjalan lebih lancar.',
     recommendedServices: ['massage-vitality', 'massage-body-to-body', 'body-massage'],
     coverAccent: 'from-[#104538] to-[#1E6050]',
-    heroImageUrl: '/src/assets/images/service_vitality_massage_1798233371176.jpg',
+    heroImageUrl: './src/assets/images/service_vitality_massage_1798233371176.jpg',
   },
   {
     id: 'massage-jakarta-barat',
@@ -230,7 +230,7 @@ export const REGIONAL_ARTICLES: RegionalArticle[] = [
       'Waktu malam di atas jam delapan cocok untuk memilih sesi relaksasi yang dipadukan aromaterapi hangat agar tubuh lebih siap memasuki waktu tidur nyenyak.',
     recommendedServices: ['body-massage', 'massage-body-to-body', 'body-massage-scrub'],
     coverAccent: 'from-[#164A3B] to-[#286855]',
-    heroImageUrl: '/src/assets/images/service_body_to_body_1798233370829.jpg',
+    heroImageUrl: './src/assets/images/service_body_to_body_1798233370829.jpg',
   },
 ];
 

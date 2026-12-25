@@ -27,11 +27,13 @@ Website menyediakan artikel panduan layanan terpisah dan filter wilayah untuk se
 
 ## Fitur Utama
 
-- **Tampilan seperti aplikasi Android** dengan header ringkas (`Syla Massage` dan tombol WhatsApp) serta navigasi bawah di layar ponsel.
+- **Tampilan seperti aplikasi Android** dengan header ringkas (`Syla Massage` dan tombol WhatsApp) serta navigasi bawah yang otomatis mengikuti posisi gulir di layar ponsel.
+- **Navigasi kembali ke atas** berupa tombol mengambang yang muncul saat halaman digulir serta tautan di footer.
 - **Tombol WhatsApp resmi** dengan ikon WhatsApp di setiap layanan, artikel wilayah, dan footer.
 - **Sheet booking WhatsApp interaktif** yang otomatis menyusun pesan berisi pilihan layanan, wilayah Jakarta, jenis lokasi (Rumah / Apartemen / Hotel), dan waktu kedatangan.
 - **Sheet detail layanan & pembaca artikel** untuk pengalaman membaca yang bersih dan responsif.
 - **Fitur salin nomor WhatsApp** sekali ketuk.
+- **Siap SEO & GitHub Pages**: dilengkapi favicon SVG, Web App Manifest (`manifest.webmanifest`), OpenGraph/Twitter meta tags, JSON-LD `HealthAndBeautyBusiness`, `robots.txt`, serta path aset relatif agar berjalan mulus di domain kustom maupun subpath GitHub Pages.
 
 ## Teknologi
 
@@ -54,7 +56,7 @@ npm run dev
 # Cek tipe TypeScript
 npm run lint
 
-# Jalankan unit test logika WhatsApp & filter wilayah
+# Jalankan unit test logika WhatsApp, filter wilayah, & aset gambar
 npx tsx --test src/utils/whatsapp.test.ts
 
 # Build untuk produksi
@@ -64,21 +66,35 @@ npm run build
 ## Struktur Folder Utama
 
 ```text
-├── .github/workflows/ci.yml   # Workflow GitHub Actions (lint, test, build)
-├── index.html                 # Entry HTML & metadata SEO Bahasa Indonesia
+├── .github/workflows/
+│   ├── ci.yml                 # Workflow GitHub Actions (lint, test, build)
+│   └── deploy-pages.yml       # Workflow build & deploy otomatis ke GitHub Pages
+├── public/
+│   ├── favicon.svg            # Ikon website & aplikasi
+│   ├── manifest.webmanifest   # Konfigurasi tampilan aplikasi Android
+│   └── robots.txt             # Panduan indeks mesin pencari
+├── index.html                 # Entry HTML, SEO, OpenGraph & JSON-LD
 ├── src/
 │   ├── App.tsx                # Komponen utama aplikasi
 │   ├── index.css              # Konfigurasi Tailwind v4 & token tema
 │   ├── assets/images/         # Aset foto layanan spa
-│   ├── components/            # Komponen UI modular (menu aplikasi, kartu, sheet)
+│   ├── components/            # Header ringkas, layanan, artikel, booking sheet, navigasi bawah, kembali ke atas
 │   ├── data/spaData.ts        # Data layanan & 5 artikel wilayah Jakarta
 │   ├── types/spa.ts           # Definisi tipe TypeScript
 │   └── utils/
 │       ├── whatsapp.ts        # Helper tautan WhatsApp & filter artikel
 │       └── whatsapp.test.ts   # Unit test (node:test)
-└── vite.config.ts             # Konfigurasi Vite & penyalinan aset gambar
+└── vite.config.ts             # Konfigurasi Vite (base relatif & salin aset/CNAME)
 ```
 
-## GitHub Actions
+## Deploy ke GitHub Pages
 
-Repository ini dilengkapi workflow `.github/workflows/ci.yml` yang otomatis berjalan setiap kali ada `push` atau `pull_request` ke branch `main` untuk menjalankan pemeriksaan TypeScript (`npm run lint`), unit test, dan build produksi (`npm run build`).
+Repository ini sudah dilengkapi dua workflow GitHub Actions:
+
+1. **`.github/workflows/ci.yml`** — Menjalankan pemeriksaan TypeScript, unit test, dan build produksi di setiap `push` / `pull_request`.
+2. **`.github/workflows/deploy-pages.yml`** — Membangun folder `dist/` dan menayangkannya otomatis ke GitHub Pages setiap kali ada `push` ke branch `main` (file `CNAME` di root akan ikut disalin otomatis jika tersedia).
+
+**Langkah mengaktifkan di GitHub (cukup sekali):**
+1. Buka repository di GitHub → **Settings** → **Pages**.
+2. Pada bagian **Build and deployment → Source**, ubah dari *Deploy from a branch* menjadi **GitHub Actions**.
+3. Lakukan `push` ke `main` atau jalankan workflow **Deploy GitHub Pages** dari tab **Actions**.

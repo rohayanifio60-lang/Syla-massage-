@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArticleReaderSheet } from './components/ArticleReaderSheet';
 import { ArticlesSection } from './components/ArticlesSection';
 import { BookingSheet } from './components/BookingSheet';
@@ -36,6 +36,26 @@ export default function App() {
   const [selectedArticle, setSelectedArticle] = useState<RegionalArticle | null>(null);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingDraft, setBookingDraft] = useState<BookingDraft>(DEFAULT_DRAFT);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const artikelEl = document.getElementById('artikel');
+      const layananEl = document.getElementById('layanan');
+      const offset = window.scrollY + 180;
+
+      if (artikelEl && offset >= artikelEl.offsetTop) {
+        setMobileTab('artikel');
+      } else if (layananEl && offset >= layananEl.offsetTop) {
+        setMobileTab('layanan');
+      } else {
+        setMobileTab('beranda');
+      }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -130,6 +150,7 @@ export default function App() {
           setSelectedService(service);
         }}
         onSelectRegion={handleFooterSelectRegion}
+        onScrollTop={() => setMobileTab('beranda')}
       />
 
       <ScrollToTopButton onScrollTop={() => setMobileTab('beranda')} />

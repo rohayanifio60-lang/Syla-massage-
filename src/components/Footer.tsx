@@ -12,9 +12,21 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 interface FooterProps {
   onSelectService: (service: MassageService) => void;
   onSelectRegion: (region: JakartaRegion) => void;
+  onScrollTop?: () => void;
 }
 
-export function Footer({ onSelectService, onSelectRegion }: FooterProps) {
+export function Footer({ onSelectService, onSelectRegion, onScrollTop }: FooterProps) {
+  const handleBackToTop = () => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+    onScrollTop?.();
+  };
+
   return (
     <footer className="bg-white border-t border-[#DFE7E3] pb-24 md:pb-10 pt-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -83,7 +95,7 @@ export function Footer({ onSelectService, onSelectRegion }: FooterProps) {
             <p>WhatsApp Resmi {WHATSAPP_DISPLAY}</p>
             <button
               type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              onClick={handleBackToTop}
               className="inline-flex items-center gap-1 font-semibold text-[#14533D] hover:text-[#0E3D2C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14533D] rounded"
             >
               <span>Kembali ke atas</span>

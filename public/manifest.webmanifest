@@ -1,0 +1,19 @@
+{
+  "name": "Syla Massage Home Spa",
+  "short_name": "Syla Massage",
+  "description": "Layanan massage dan home spa panggilan 24 jam untuk Jakarta Pusat, Jakarta Selatan, Jakarta Timur, Jakarta Utara, dan Jakarta Barat. Booking langsung via WhatsApp 081401610376.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F8F7",
+  "theme_color": "#14533D",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

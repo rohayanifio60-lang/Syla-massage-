@@ -4,6 +4,7 @@ Website profil dan pemesanan **Syla Massage Home Spa** — layanan massage dan h
 
 ## Informasi Kontak
 
+- **Website**: `https://www.sylamassage.my.id`
 - **WhatsApp Resmi**: `081401610376` (`https://wa.me/6281401610376`)
 - **Jam Layanan**: Buka setiap hari, 24 jam
 - **Pemesanan**: Tanpa daftar harga di website — konsultasi layanan dan booking terapis langsung via WhatsApp
@@ -70,10 +71,13 @@ npm run build
 │   ├── ci.yml                 # Workflow GitHub Actions (lint, test, build)
 │   └── deploy-pages.yml       # Workflow build & deploy otomatis ke GitHub Pages
 ├── public/
+│   ├── 404.html               # Halaman pengalihan saat path tidak ditemukan
 │   ├── favicon.svg            # Ikon website & aplikasi
 │   ├── manifest.webmanifest   # Konfigurasi tampilan aplikasi Android
-│   └── robots.txt             # Panduan indeks mesin pencari
-├── index.html                 # Entry HTML, SEO, OpenGraph & JSON-LD
+│   ├── robots.txt             # Panduan indeks mesin pencari
+│   └── sitemap.xml            # Peta situs untuk www.sylamassage.my.id
+├── CNAME                      # Domain kustom GitHub Pages (www.sylamassage.my.id)
+├── index.html                 # Entry HTML, canonical, SEO, OpenGraph & JSON-LD
 ├── src/
 │   ├── App.tsx                # Komponen utama aplikasi
 │   ├── index.css              # Konfigurasi Tailwind v4 & token tema

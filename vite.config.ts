@@ -33,6 +33,10 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(cnameFile)) {
             fs.copyFileSync(cnameFile, path.resolve(distDir, 'CNAME'));
           }
+          const leakedUploadsDir = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(leakedUploadsDir)) {
+            fs.rmSync(leakedUploadsDir, {recursive: true, force: true});
+          }
         },
       },
     ],
